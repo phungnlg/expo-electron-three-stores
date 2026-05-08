@@ -1,0 +1,59 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "TestFlight build (CI flow)"
+  lane :ios_beta do
+    pilot(
+      ipa: "./build/ThreeStores.ipa",
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "App Store production submission"
+  lane :ios_release do
+    deliver(
+      submit_for_review: true,
+      automatic_release: false,
+      force: true,
+      submission_information: {
+        add_id_info_uses_idfa: false,
+        export_compliance_uses_encryption: false
+      }
+    )
+  end
+end
+
+platform :android do
+  desc "Internal track upload"
+  lane :android_beta do
+    supply(
+      aab: "./build/ThreeStores.aab",
+      track: "internal",
+      release_status: "draft"
+    )
+  end
+
+  desc "Production track promotion"
+  lane :android_release do
+    supply(
+      aab: "./build/ThreeStores.aab",
+      track: "production",
+      release_status: "completed"
+    )
+  end
+end
+
+platform :windows do
+  desc "Build MSIX for Microsoft Store"
+  lane :windows_beta do
+    sh("npm run export:web")
+    sh("npm run electron:build:win")
+  end
+
+  desc "Build + log Partner Center upload steps"
+  lane :windows_release do
+    sh("npm run export:web")
+    sh("npm run electron:build:win")
+    UI.message "Upload release/*.appxupload to Partner Center -> Submission -> Packages."
+  end
+end

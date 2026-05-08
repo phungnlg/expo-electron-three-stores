@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "expo-electron-three-stores",
+    "slug": "expo-electron-three-stores",
+    "scheme": "threestores",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.phungnlg.threestores",
+      "supportsTablet": true,
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.phungnlg.threestores",
+      "versionCode": 1
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": ["expo-router"]
+  }
+}

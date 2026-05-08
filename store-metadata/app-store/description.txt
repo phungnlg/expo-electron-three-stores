@@ -1,0 +1,11 @@
+ThreeStores - Cross-Platform Demo
+
+A simple sample app demonstrating the same React Native + Expo codebase shipping to Apple App Store, Google Play, and Microsoft Store.
+
+Features:
+- Universal navigation
+- Native splash + icons per platform
+- Settings + privacy
+- Lightweight, no account required
+
+Privacy: no personal data collected.

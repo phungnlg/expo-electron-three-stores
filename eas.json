@@ -1,0 +1,27 @@
+{
+  "cli": { "version": ">= 14.0.0" },
+  "build": {
+    "production": {
+      "channel": "production",
+      "ios": { "autoIncrement": "buildNumber" },
+      "android": { "buildType": "app-bundle", "autoIncrement": "versionCode" }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview"
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "release@example.com",
+        "ascAppId": "0000000000",
+        "appleTeamId": "TEAMID0000"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./fastlane/play-service-account.json",
+        "track": "production"
+      }
+    }
+  }
+}
